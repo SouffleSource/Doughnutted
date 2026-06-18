@@ -14,11 +14,11 @@
                     <span class="emoji">👮</span>
                     <span class="text">Offender</span>
                 </th>
-                <th>
+                <th class="sortable" [class.active-sort]="sortBy === 'count'" (click)="setSortBy('count')">
                     <span class="emoji">🏆</span>
                     <span class="text">League Table</span>
                 </th>
-                <th>
+                <th class="sortable" [class.active-sort]="sortBy === 'paid'" (click)="setSortBy('paid')">
                     <span class="emoji">🍩</span>
                     <span class="text">Debt</span>
                 </th>
