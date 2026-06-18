@@ -24,9 +24,10 @@ interface Todo {
 export class TodosComponent implements OnInit {
   todos: Todo[] = [];
   newTodoContent: string = '';
-  errorMessage: string = ''; // Add error message property
-  showHeader: boolean = false; // Add property to control header visibility
-  hasSubmitted: boolean = false; // Track if a todo has been submitted
+  errorMessage: string = '';
+  showHeader: boolean = false;
+  hasSubmitted: boolean = false;
+  sortBy: 'count' | 'paid' = 'count';
 
   constructor(private renderer: Renderer2) {}
 
@@ -43,7 +44,7 @@ export class TodosComponent implements OnInit {
             count: item.count || 1,
             paid: item.paid !== undefined ? item.paid : 1, // Initialize paid property only if undefined
           })) as Todo[];
-          this.todos.sort((a, b) => b.count - a.count); // Sort todos in descending order based on count
+          this.sortTodos();
         },
       });
     } catch (error) {
@@ -92,6 +93,15 @@ export class TodosComponent implements OnInit {
 
   capitalizeWords(str: string): string {
     return str.replace(/\b\w/g, char => char.toUpperCase());
+  }
+
+  setSortBy(field: 'count' | 'paid') {
+    this.sortBy = field;
+    this.sortTodos();
+  }
+
+  sortTodos() {
+    this.todos.sort((a, b) => b[this.sortBy] - a[this.sortBy]);
   }
 
   deleteTodo(id: string) {

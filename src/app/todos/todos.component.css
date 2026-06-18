@@ -72,6 +72,21 @@ th .text {
     }
 }
 
+.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+.sortable:hover {
+    opacity: 0.75;
+}
+
+.active-sort .text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .error-message {
     color: #ffffff; /* Red color for error message */
     font-size: 0.9em;
